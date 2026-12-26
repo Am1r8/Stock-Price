@@ -1,5 +1,6 @@
 import requests
 import json
+import os
 from time import sleep
 import sys
 
@@ -19,9 +20,13 @@ ___]  |  |__| |___ | \_    |    |  \ | |___ |___
                                                  
 \n\n\n\n""")
 
+api_key = os.environ.get('FINNHUB_API_KEY')
+if not api_key:
+    sys.exit("Set FINNHUB_API_KEY first. A free key comes from https://finnhub.io")
+
 line = input("Give me a stock symbol?\n")
 
-header = {'X-Finnhub-Token':'c53qr8aad3if62bgj550'}
+header = {'X-Finnhub-Token': api_key}
 
 r = requests.get(f'https://finnhub.io/api/v1/quote?symbol={line}', headers = header)
 rcontent = (r.content)
